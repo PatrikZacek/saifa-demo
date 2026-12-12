@@ -17,6 +17,14 @@ public sealed class PolicyTests
     }
 
     [Fact]
+    public void Spare_is_the_docked_robot_with_the_most_charge()
+    {
+        RobotStatus Charged(double soc) => Docked.Apply("StateOfCharge: " + soc.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        var spare = SparePolicy.ChooseSpare("R1", [new("R1", true, Driving), new("R2", true, Charged(41.5)), new("R3", true, Charged(96.0)), new("R4", true, Charged(96.0))]);
+        Assert.Equal("R3", spare?.Name);
+    }
+
+    [Fact]
     public void No_spare_with_a_single_robot_online() =>
         Assert.Null(SparePolicy.ChooseSpare("R1", [new("R1", true, Driving), new("R2", false, Docked)]));
 
