@@ -29,12 +29,15 @@ internal sealed class HttpHost(string prefix, ApiRouter router, Journal journal)
         {
             using var reader = new StreamReader(context.Request.InputStream, Encoding.UTF8);
             var body = await reader.ReadToEndAsync(cancellation);
-            var response = await router.HandleAsync(context.Request.HttpMethod, context.Request.Url?.AbsolutePath ?? "/", body, cancellation);
+            var head = context.Request.HttpMethod == "HEAD";
+            var method = head ? "GET" : context.Request.HttpMethod;
+            var response = await router.HandleAsync(method, context.Request.Url?.AbsolutePath ?? "/", body, cancellation);
             var bytes = Encoding.UTF8.GetBytes(response.Body);
             context.Response.StatusCode = response.Status;
             context.Response.ContentType = "application/json; charset=utf-8";
             context.Response.Headers["Access-Control-Allow-Origin"] = "*";
-            await context.Response.OutputStream.WriteAsync(bytes, cancellation);
+            context.Response.ContentLength64 = bytes.Length;
+            if (!head) await context.Response.OutputStream.WriteAsync(bytes, cancellation);
         }
         catch (Exception error) when (error is not OperationCanceledException)
         {
