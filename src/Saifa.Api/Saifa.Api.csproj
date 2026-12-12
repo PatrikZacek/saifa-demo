@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType></PropertyGroup><ItemGroup><ProjectReference Include="../Saifa.Bridge/Saifa.Bridge.csproj" /><ProjectReference Include="../Saifa.Fleet/Saifa.Fleet.csproj" /></ItemGroup></Project>

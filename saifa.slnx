@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Saifa.Arcl/Saifa.Arcl.csproj" />
+    <Project Path="src/Saifa.Modbus/Saifa.Modbus.csproj" />
+    <Project Path="src/Saifa.Fleet/Saifa.Fleet.csproj" />
+    <Project Path="src/Saifa.Bridge/Saifa.Bridge.csproj" />
+    <Project Path="src/Saifa.Api/Saifa.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Saifa.Arcl.Tests/Saifa.Arcl.Tests.csproj" />
+    <Project Path="tests/Saifa.Modbus.Tests/Saifa.Modbus.Tests.csproj" />
+    <Project Path="tests/Saifa.Fleet.Tests/Saifa.Fleet.Tests.csproj" />
+    <Project Path="tests/Saifa.Bridge.Tests/Saifa.Bridge.Tests.csproj" />
+    <Project Path="tests/Saifa.Api.Tests/Saifa.Api.Tests.csproj" />
+  </Folder>
+</Solution>

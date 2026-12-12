@@ -1,0 +1,7 @@
+{"components":[
+{"id":"component/arcl","project":"src/Saifa.Arcl/Saifa.Arcl.csproj","testProject":"tests/Saifa.Arcl.Tests/Saifa.Arcl.Tests.csproj"},
+{"id":"component/modbus","project":"src/Saifa.Modbus/Saifa.Modbus.csproj","testProject":"tests/Saifa.Modbus.Tests/Saifa.Modbus.Tests.csproj"},
+{"id":"component/fleet","project":"src/Saifa.Fleet/Saifa.Fleet.csproj","testProject":"tests/Saifa.Fleet.Tests/Saifa.Fleet.Tests.csproj"},
+{"id":"component/bridge","project":"src/Saifa.Bridge/Saifa.Bridge.csproj","testProject":"tests/Saifa.Bridge.Tests/Saifa.Bridge.Tests.csproj"},
+{"id":"component/api","project":"src/Saifa.Api/Saifa.Api.csproj","testProject":"tests/Saifa.Api.Tests/Saifa.Api.Tests.csproj"}
+]}

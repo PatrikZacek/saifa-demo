@@ -1,0 +1,1 @@
+{"requiredOperations":["Saifa.Api.SaifaApi.GetDevices","Saifa.Api.SaifaApi.GetJobs","Saifa.Api.SaifaApi.GetLog","Saifa.Api.SaifaApi.GetRobots","Saifa.Api.SaifaApi.QueueTransport"]}

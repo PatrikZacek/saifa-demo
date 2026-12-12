@@ -1,0 +1,21 @@
+namespace Saifa.Fleet;
+
+/// <summary>
+/// When a robot takes a job and another robot is online, SAIFA sends a docked spare robot to the
+/// storage goal after a delay, so the next transport can start from storage. The original sent
+/// "qd smtsklad" to the first docked robot other than the one that took the job.
+/// </summary>
+public static class SparePolicy
+{
+    /// <summary>Chooses the spare for a job just assigned to <paramref name="assigned"/>, in configuration order.</summary>
+    public static FleetRobot? ChooseSpare(string assigned, IReadOnlyList<FleetRobot> robots)
+    {
+        if (robots.Count(robot => robot.Online) < 2) return null;
+        return robots.FirstOrDefault(robot => robot.Online
+            && !robot.Name.Equals(assigned, StringComparison.OrdinalIgnoreCase)
+            && robot.Status.IsDocked);
+    }
+
+    /// <summary>Checked again when the delay ends: the spare must still be online and docked.</summary>
+    public static bool StillAvailable(FleetRobot? spare) => spare is { Online: true } && spare.Status.IsDocked;
+}

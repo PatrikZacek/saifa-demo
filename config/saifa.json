@@ -1,0 +1,16 @@
+{
+  "robots": [
+    { "name": "R1", "host": "127.0.0.1", "port": 7171, "password": "adept" },
+    { "name": "R2", "host": "127.0.0.1", "port": 7172, "password": "adept" },
+    { "name": "R3", "host": "127.0.0.1", "port": 7173, "password": "adept" }
+  ],
+  "fleetManager": { "host": "127.0.0.1", "port": 7271, "password": "adept" },
+  "devices": [
+    { "name": "storage", "host": "127.0.0.1", "port": 1502, "outputs": [ { "output": 0, "kind": "door" } ] },
+    { "name": "line", "host": "127.0.0.1", "port": 1503, "outputs": [ { "output": 0, "kind": "door" }, { "output": 1, "kind": "conveyor" } ] }
+  ],
+  "storageGoal": "storage",
+  "spareDelaySeconds": 10,
+  "outputTimeoutSeconds": 50,
+  "apiPrefix": "http://127.0.0.1:5190/"
+}

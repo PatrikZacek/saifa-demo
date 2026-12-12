@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "saifa.arcl": {
+        "type": "Project"
+      },
+      "saifa.bridge": {
+        "type": "Project",
+        "dependencies": {
+          "Saifa.Arcl": "[1.0.0, )",
+          "Saifa.Modbus": "[1.0.0, )"
+        }
+      },
+      "saifa.fleet": {
+        "type": "Project",
+        "dependencies": {
+          "Saifa.Arcl": "[1.0.0, )"
+        }
+      },
+      "saifa.modbus": {
+        "type": "Project"
+      }
+    }
+  }
+}

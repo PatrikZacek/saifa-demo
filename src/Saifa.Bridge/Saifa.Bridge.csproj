@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><ProjectReference Include="../Saifa.Arcl/Saifa.Arcl.csproj" /><ProjectReference Include="../Saifa.Modbus/Saifa.Modbus.csproj" /></ItemGroup></Project>
