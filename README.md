@@ -57,3 +57,10 @@ dotnet test saifa.slnx -c Release --no-restore
 ```
 
 Tests use loopback sockets only and need no hardware.
+
+## Delivery
+
+The Incremental Assurance Engine (IAE) evaluates every pull request. It runs the checks that the change can influence
+and reuses the evidence of the others. Merging to `main` approves the change: IAE evaluates `main` again, and when
+every required check holds, it releases the component versions declared in `release/versions.json` and deploys them to
+the demo. A change with a failing check is not released, even if it was merged.
