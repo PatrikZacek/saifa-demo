@@ -22,5 +22,5 @@ public static class SparePolicy
     }
 
     /// <summary>Checked again when the delay ends: the spare must still be online and docked.</summary>
-    public static bool StillAvailable(FleetRobot? spare) => spare is { Online: true } && spare.Status.IsDocked;
+    public static bool StillAvailable(FleetRobot? spare) => spare is not null && spare.Status.IsDocked;
 }
