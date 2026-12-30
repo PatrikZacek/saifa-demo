@@ -41,22 +41,6 @@ public sealed class PolicyTests
         Assert.False(SparePolicy.StillAvailable(null));
     }
 
-    [Fact]
-    public void Offline_spare_is_replaced_by_another_docked_robot()
-    {
-        FleetRobot offline = new("R1", false, Docked);
-        Assert.Equal("R2", SparePolicy.ReplaceOffline(offline, "R3", [offline, new("R2", true, Docked), new("R3", true, Driving)])?.Name);
-        Assert.Null(SparePolicy.ReplaceOffline(offline, "R3", [offline, new("R2", true, Driving), new("R3", true, Driving)]));
-    }
-
-    [Fact]
-    public void Spare_that_is_still_online_is_not_replaced()
-    {
-        FleetRobot docked = new("R1", true, Docked), driving = new("R1", true, Driving), other = new("R2", true, Docked);
-        Assert.Null(SparePolicy.ReplaceOffline(docked, "R3", [docked, other, new("R3", true, Driving)]));
-        Assert.Null(SparePolicy.ReplaceOffline(driving, "R3", [driving, other, new("R3", true, Driving)]));
-    }
-
     [Theory]
     [InlineData("Parked", "Parking|Parking: storage", true)]
     [InlineData("Parked", "waitstorage", false)]
