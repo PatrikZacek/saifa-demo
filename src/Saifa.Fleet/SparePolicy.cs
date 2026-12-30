@@ -23,4 +23,11 @@ public static class SparePolicy
 
     /// <summary>Checked again when the delay ends: the spare must still be online and docked.</summary>
     public static bool StillAvailable(FleetRobot? spare) => spare is { Online: true } && spare.Status.IsDocked;
+
+    /// <summary>
+    /// Chooses again when the spare went offline during the delay. A spare that is online but has left its dock is not
+    /// replaced: it took a job of its own, and that assignment sends a spare already.
+    /// </summary>
+    public static FleetRobot? ReplaceOffline(FleetRobot? spare, string assigned, IReadOnlyList<FleetRobot> robots) =>
+        spare is { Online: false } ? ChooseSpare(assigned, robots) : null;
 }
