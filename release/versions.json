@@ -1,10 +1,10 @@
 {
   "schema": "cd-source-versions/1",
   "versions": {
-    "component/api": "1.5.0",
+    "component/api": "1.6.0",
     "component/arcl": "1.0.0",
     "component/bridge": "1.0.0",
-    "component/fleet": "1.6.0",
+    "component/fleet": "1.7.0",
     "component/modbus": "1.0.0"
   }
 }
