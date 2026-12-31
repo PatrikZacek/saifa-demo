@@ -41,6 +41,22 @@ public sealed class PolicyTests
         Assert.False(SparePolicy.StillAvailable(null));
     }
 
+    [Fact]
+    public void Disconnected_spare_gets_a_docked_substitute()
+    {
+        FleetRobot lost = new("R1", false, Docked), job = new("R3", true, Driving);
+        Assert.Equal("R2", SparePolicy.Substitute("R1", "R3", [lost, new("R2", true, Docked), job])?.Name);
+        Assert.Null(SparePolicy.Substitute("R1", "R3", [lost, new("R2", true, Driving), job]));
+    }
+
+    [Fact]
+    public void Connected_spare_gets_no_substitute()
+    {
+        FleetRobot other = new("R2", true, Docked), job = new("R3", true, Driving);
+        Assert.Null(SparePolicy.Substitute("R1", "R3", [new("R1", true, Docked), other, job]));
+        Assert.Null(SparePolicy.Substitute("R1", "R3", [new("R1", true, Driving), other, job]));
+    }
+
     [Theory]
     [InlineData("Parked", "Parking|Parking: storage", true)]
     [InlineData("Parked", "waitstorage", false)]
