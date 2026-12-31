@@ -199,7 +199,13 @@ internal sealed class SaifaRuntime : ISaifaRuntime
         try { await Task.Delay(TimeSpan.FromSeconds(options.SpareDelaySeconds), time, cancellation); }
         catch (OperationCanceledException) { return; }
 
-        var now = Fleet().FirstOrDefault(r => r.Name == spare.Name);
+        var current = Fleet();
+        if (SparePolicy.Substitute(spare.Name, assigned, current) is { } substitute)
+        {
+            journal.Write("fleet", $"{spare.Name} went offline; {substitute.Name} goes to {options.StorageGoal} instead");
+            spare = substitute;
+        }
+        var now = current.FirstOrDefault(r => r.Name == spare.Name);
         if (!SparePolicy.StillAvailable(now))
         {
             journal.Write("fleet", $"{spare.Name} is no longer docked and online; not sent to {options.StorageGoal}");

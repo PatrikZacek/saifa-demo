@@ -11,7 +11,8 @@ A .NET 10 rewrite of SAIFA (2018, .NET Framework WPF). SAIFA connects three syst
 
 The behaviour follows the original models (`RobotModel`, `ArclPrikaz`, `DeviceOutputModel`, `FleetManagerModel`,
 `SAIFAMainModel`). Two changes: a failed write can be retried by the robot (the original ignored the repeat),
-and the spare is checked again for being docked when the delay ends.
+and the spare is checked again for being docked when the delay ends. If it lost its connection by then, SAIFA sends
+another docked robot.
 
 ## Components
 
