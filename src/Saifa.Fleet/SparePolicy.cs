@@ -21,8 +21,8 @@ public static class SparePolicy
             .MaxBy(robot => robot.Status.StateOfCharge);
     }
 
-    /// <summary>Checked again when the delay ends: the spare must still be online and docked.</summary>
-    public static bool StillAvailable(FleetRobot? spare) => spare is { Online: true } && spare.Status.IsDocked;
+    /// <summary>Checked again when the delay ends: the spare must still stand in its dock.</summary>
+    public static bool StillAvailable(FleetRobot? spare) => spare is { Status.IsDocked: true };
 
     /// <summary>
     /// Another docked robot for a spare that lost its connection while it waited. Null when the spare is still connected:
